@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import os
 
-from .config import TMP_DIR, Blocked, cfg, log
+from .config import NETWORK_SECRET, TMP_DIR, Blocked, cfg, log
 from .media import run_ffmpeg, stream_inputs
 
 
@@ -54,9 +54,10 @@ def transcribe(path: str, lang: str | None = None) -> dict:
     """Ritorna {'language', 'text', 'words': [{word,start,end}], 'segments': [...]}"""
     key = os.environ.get("GROQ_API_KEY")
     if key:
-        from groq import Groq
+        from groq import Groq, Omit
 
-        client = Groq(api_key=key, max_retries=1)
+        hide = {"default_headers": {"Authorization": Omit()}} if key == NETWORK_SECRET else {}
+        client = Groq(api_key=key, max_retries=1, **hide)
         with open(path, "rb") as f:
             kwargs = dict(file=(os.path.basename(path), f.read()),
                           model=cfg()["transcribe"]["groq_model"],

@@ -24,6 +24,11 @@ for d in (DATA, CLIPS_DIR, TMP_DIR):
 
 load_dotenv(ROOT / ".env")
 
+# Nel cloud le chiavi stanno nei "network secrets": la variabile vale solo questa parola e l'intestazione
+# Authorization la aggiunge il proxy di Anthropic, fuori dalla macchina. Così nessuno può leggere la chiave.
+NETWORK_SECRET = "network-secret"
+
+
 class Blocked(RuntimeError):
     """Un servizio indispensabile non risponde: il giro si ferma e i video restano in coda."""
 

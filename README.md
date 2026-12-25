@@ -24,7 +24,8 @@ Ogni giro parte su una macchina cloud, lavora e si spegne. La frequenza massima 
 2. **Buffer** (piano gratuito, 3 canali): collega YouTube, TikTok e Instagram (Instagram deve essere business o creator). Crea una chiave su https://publish.buffer.com/settings/api con i permessi per i post, `assets:read` e `assets:write`.
 3. **Ambiente** su https://claude.ai/code:
    - *Setup script*: il contenuto di `cloud/setup.sh`;
-   - *Variabili*: `GROQ_API_KEY` e `BUFFER_API_KEY`;
+   - *Variabili*: `GROQ_API_KEY=network-secret` e `BUFFER_API_KEY=network-secret` (proprio questa parola, non le chiavi);
+   - *Network secrets* (tipo Bearer, dopo aver salvato l'ambiente): chiave Groq per `api.groq.com`, chiave Buffer per `api.buffer.com` e `uploads.buffer.com`;
    - *Rete*: Limited, con questi domini:
      ```
      *.twitch.tv

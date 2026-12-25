@@ -13,7 +13,7 @@ from pathlib import Path
 
 import httpx
 
-from ..config import cfg, log
+from ..config import NETWORK_SECRET, cfg, log
 from .errors import NeedsHuman, Unconfirmed
 
 API = "https://api.buffer.com"
@@ -24,6 +24,8 @@ def _headers() -> dict:
     key = os.environ.get("BUFFER_API_KEY")
     if not key:
         raise NeedsHuman("Manca BUFFER_API_KEY")
+    if key == NETWORK_SECRET:
+        return {}
     return {"Authorization": f"Bearer {key}"}
 
 
