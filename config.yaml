@@ -42,6 +42,7 @@ twitch_clips:
   min_views_it: 120          # i canali italiani fanno numeri più piccoli
   min_duration_sec: 12
   top_per_channel: 4        # le più viste di ogni canale
+  max_per_channel_run: 2     # giudicate per canale a ogni giro: così entrano più streamer diversi
   max_per_run: 20            # quante clip giudicare per esecuzione (bulk)
   channels:                  # login Twitch (aggiungi/togli liberamente)
     - { login: kaicenat, lang: en }
@@ -81,6 +82,42 @@ twitch_clips:
     - { login: extraemily, lang: en }
     - { login: valkyrae, lang: en }
     - { login: agent00, lang: en }
+    - { login: theburntpeanut, lang: en }
+    - { login: clix, lang: en }
+    - { login: missmikkaa, lang: en }
+    - { login: pikabooirl, lang: en }
+    - { login: joe_bartolozzi, lang: en }
+    - { login: duke, lang: en }
+    - { login: nattynattlol, lang: en }
+    - { login: happyhappygal, lang: en }
+    - { login: cohhcarnage, lang: en }
+    - { login: hutchmf, lang: en }
+    - { login: payo, lang: en }
+    - { login: vinesauce, lang: en }
+    - { login: supertf, lang: en }
+    - { login: jinnytty, lang: en }
+    - { login: coconutb, lang: en }
+    - { login: typicalgamer, lang: en }
+    - { login: ddg, lang: en }
+    - { login: nickeh30, lang: en }
+    - { login: symfuhny, lang: en }
+    - { login: barbarousking, lang: en }
+    - { login: fubgun, lang: en }
+    - { login: maximilian_dood, lang: en }
+    - { login: erobb221, lang: en }
+    - { login: ironmouse, lang: en }
+    - { login: yugi2x, lang: en }
+    - { login: witty_alien, lang: en }
+    - { login: silky, lang: en }
+    - { login: dakillzor, lang: en }
+    - { login: thebausffs, lang: en }
+    - { login: forsen, lang: en }
+    - { login: nickmercs, lang: en }
+    - { login: tenz, lang: en }
+    - { login: adapt, lang: en }
+    - { login: xaryu, lang: en }
+    - { login: jokerdtv, lang: en }
+    - { login: aspen, lang: en }
     - { login: lollolacustre, lang: it }
     - { login: manuuxo, lang: it }
     - { login: kurolily, lang: it }
@@ -88,11 +125,32 @@ twitch_clips:
     - { login: grenbaud, lang: it }
     - { login: ilmasseo, lang: it }
     - { login: dariomocciatwitch, lang: it }
-    - { login: xiuderi, lang: it }
-    - { login: pow3rtv, lang: it }
+    - { login: xiuder_, lang: it }
+    - { login: pow3r, lang: it }
     - { login: sbriser, lang: it }
     - { login: homyatol, lang: it }
     - { login: tumblurr, lang: it }
+    - { login: nannitwitch, lang: it }
+    - { login: pesh, lang: it }
+    - { login: therealmarzaa, lang: it }
+    - { login: fnrax, lang: it }
+    - { login: flokox, lang: it }
+    - { login: nezak_, lang: it }
+    - { login: ilfubbe, lang: it }
+    - { login: giankoextreme, lang: it }
+    - { login: dankol83, lang: it }
+    - { login: yotobi, lang: it }
+    - { login: poly, lang: it }
+    - { login: pizfn, lang: it }
+    - { login: itsnico17, lang: it }
+    - { login: brizz94, lang: it }
+    - { login: just_japahef, lang: it }
+    - { login: davidrubino, lang: it }
+    - { login: dariomartiz, lang: it }
+    - { login: attrix, lang: it }
+    - { login: leutum, lang: it }
+    - { login: rekinss, lang: it }
+    - { login: ilrossopiubelloditwitch, lang: it }
 
 # --- 1d. VIDEO A TEMA (YouTube, non live) ---------------------
 # Segreti, dettagli, trucchi, momenti divertenti: Haiku sceglie i momenti dalla trascrizione.

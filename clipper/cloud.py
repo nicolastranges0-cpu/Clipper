@@ -55,8 +55,8 @@ def prepare(limit: int | None = None):
     twitch_clips.discover_clips()
     limit = limit or (cfg().get("cloud") or {}).get("clips_per_run", 12)
     from .pipeline import _hours_ago
-    rows = [dict(r) for r in db.q("SELECT * FROM videos WHERE status='new' AND source='twitch_clip' "
-                                  "AND created_at > ? ORDER BY views DESC LIMIT ?", (_hours_ago(36), limit))]
+    rows = twitch_clips.pick([dict(r) for r in db.q("SELECT * FROM videos WHERE status='new' AND "
+                                                    "source='twitch_clip' AND created_at > ?", (_hours_ago(36),))], limit)
     n = 0
     for v in rows:
         try:

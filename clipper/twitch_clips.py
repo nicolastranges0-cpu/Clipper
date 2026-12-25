@@ -92,6 +92,19 @@ def discover_clips() -> int:
     return found
 
 
+def pick(rows: list[dict], limit: int) -> list[dict]:
+    """Le migliori per il giro: views rispetto alla soglia della lingua (i numeri italiani sono più piccoli)
+    e pochi posti per canale, altrimenti i canali enormi occupano tutto."""
+    c = _conf()
+    low = {"it": c.get("min_views_it", 120)}
+    cap, used, out = c.get("max_per_channel_run", 2), {}, []
+    for v in sorted(rows, key=lambda v: (v["views"] or 0) / low.get(v["lang"], c.get("min_views", 500)), reverse=True):
+        if used.get(v["channel"], 0) < cap and len(out) < limit:
+            used[v["channel"]] = used.get(v["channel"], 0) + 1
+            out.append(v)
+    return out
+
+
 def prepare_clip(v: dict) -> dict:
     """Scarica la clip, la trascrive e crea il foglio dei fotogrammi: tutto ciò che serve al giudizio."""
     from . import frames, transcribe
