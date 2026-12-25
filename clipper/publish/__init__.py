@@ -54,13 +54,18 @@ def _taken(platform: str) -> set[str]:
 
 def next_free_slot(platform: str, after: datetime | None = None) -> datetime | None:
     """Primo slot libero per la piattaforma, almeno 20 minuti nel futuro."""
-    after = after or datetime.now() + timedelta(minutes=20)
+    start = datetime.now() + timedelta(minutes=20)
+    after = after or start
     nb = cfg()["publish"].get("not_before")  # es. "2026-11-24": non programmare prima di questa data
     if nb:
-        after = max(after, datetime.fromisoformat(str(nb)))
+        start = max(start, datetime.fromisoformat(str(nb)))
+        after = max(after, start)
+    last = start.date() + timedelta(days=_horizon(platform))  # contato da oggi, non dall'ultima clip messa in coda
     taken, cap = _taken(platform), _day_cap(platform)
     for d in range(_horizon(platform) + 1):
         day = (after + timedelta(days=d)).date()
+        if day > last:
+            break
         if cap and sum(t[:10] == day.isoformat() for t in taken) >= cap:
             continue
         for hm in _slots():
