@@ -40,6 +40,9 @@ Ogni giro parte su una macchina cloud, lavora e si spegne. La frequenza massima 
 4. **Attività pianificata** sul repository, con istruzione: `Segui cloud/ROUTINE.md`.
 5. Prima di accenderla: `clipper.bat cloud export` (salva la memoria di ciò che è già uscito) e `clipper.bat schedule --remove` (spegne i giri sul PC, altrimenti pubblicano entrambi).
 
+Agente dei commenti: seconda attività con istruzione `Segui cloud/COMMENTI.md`. La chiave Buffer deve avere anche
+`engagements:read` e `engagements:write`.
+
 Dal cloud si usano solo le clip Twitch: YouTube di solito blocca i download dai server.
 
 ## Comandi

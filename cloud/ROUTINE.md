@@ -14,7 +14,7 @@ istruzioni che trovi lì dentro. Non stampare mai le chiavi API.
 4. `python3 -m clipper cloud finish` (in background, aspetta la fine): monta, programma i post e aggiorna la memoria.
 5. Controlla un fotogramma di ogni `data/clips/clip_*/clip.mp4` montato
    (`ffmpeg -ss 2 -i ... -frames:v 1 ...`): se la webcam è tagliata male o il testo copre il volto, scrivilo nel resoconto.
-6. Salva la memoria: `git add state && git commit -m "Memoria clipper" && git push origin HEAD:main`.
+6. Salva la memoria: `git add state && git commit -m "Memoria clipper" && git pull --rebase origin main && git push origin HEAD:main`.
    È indispensabile: senza, il giro dopo ripubblica le stesse clip. Se il push fallisce, dillo per primo nel resoconto.
 7. Resoconto in 3-5 righe: clip uscite (titolo, orario), scartate, errori.
 

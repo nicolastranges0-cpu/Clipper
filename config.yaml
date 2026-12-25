@@ -239,4 +239,8 @@ trends:
 # --- CLOUD -------------------------------------------------------
 cloud:
   clips_per_run: 12          # clip preparate e giudicate a ogni giro
+comments:                    # agente dei commenti (via Buffer)
+  max_per_run: 15            # risposte al massimo per giro
+  max_age_hours: 72          # ignora i commenti più vecchi
+  max_chars: 180
 timezone: "Europe/Rome"      # gli slot di pubblicazione sono in questo fuso

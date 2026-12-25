@@ -133,6 +133,11 @@ def cmd_cloud(a):
     {"prepare": lambda: cloud.prepare(a.limit), "finish": cloud.finish, "export": cloud.export_state}[a.step]()
 
 
+def cmd_comments(a):
+    from . import comments
+    comments.prepare() if a.step == "prepare" else comments.send(a.dry)
+
+
 def cmd_check(a):
     """Diagnosi in un colpo: Claude, Groq, canale di pubblicazione."""
     import os
@@ -205,6 +210,11 @@ def main():
     cl.add_argument("step", choices=["prepare", "finish", "export"])
     cl.add_argument("--limit", type=int)
     cl.set_defaults(f=cmd_cloud)
+
+    cm = sub.add_parser("comments", help="commenti via Buffer: prepare -> risposte della sessione Claude -> send")
+    cm.add_argument("step", choices=["prepare", "send"])
+    cm.add_argument("--dry", action="store_true", help="controlla le risposte senza inviarle")
+    cm.set_defaults(f=cmd_comments)
 
     sub.add_parser("check", help="controlla login Claude, chiavi e canali").set_defaults(f=cmd_check)
 
