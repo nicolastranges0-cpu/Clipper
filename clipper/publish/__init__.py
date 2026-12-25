@@ -30,7 +30,14 @@ def _via_buffer() -> bool:
 NATIVE_SCHEDULE = {"youtube": 30, "tiktok": 9, "instagram": 25}
 
 
+def _day_cap(platform: str) -> int | None:
+    """Post al giorno accettati da Buffer (dipende dal piano); None = nessun limite oltre agli slot."""
+    return (cfg()["publish"].get("buffer_max_per_day") or {}).get(platform) if _via_buffer() else None
+
+
 def _horizon(platform: str) -> int:
+    if _day_cap(platform):
+        return 1  # pochi posti: solo oggi e domani, così su quel canale escono clip fresche
     return 3 if _via_buffer() else NATIVE_SCHEDULE.get(platform, 1)  # piano free Buffer: 10 post in coda per canale
 
 
@@ -50,9 +57,11 @@ def next_free_slot(platform: str, after: datetime | None = None) -> datetime | N
     nb = cfg()["publish"].get("not_before")  # es. "2026-11-24": non programmare prima di questa data
     if nb:
         after = max(after, datetime.fromisoformat(str(nb)))
-    taken = _taken(platform)
+    taken, cap = _taken(platform), _day_cap(platform)
     for d in range(_horizon(platform) + 1):
         day = (after + timedelta(days=d)).date()
+        if cap and sum(t[:10] == day.isoformat() for t in taken) >= cap:
+            continue
         for hm in _slots():
             h, m = map(int, hm.split(":"))
             t = datetime(day.year, day.month, day.day, h, m)
@@ -96,6 +105,8 @@ def publish(platform_filter: str | None = None, dry: bool = False, force: bool =
                     break
                 jobs.append((plat, clip, when))
                 after = when + timedelta(minutes=1)
+                if _day_cap(plat):  # posti contati: uno per giro, alla clip col punteggio più alto
+                    break
         else:
             slot = _current_slot()
             if dry or force or (slot and slot.isoformat()[:16] not in _taken(plat)):

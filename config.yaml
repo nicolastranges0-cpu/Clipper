@@ -210,6 +210,8 @@ publish:
   # orari di uscita: 1 post per social per slot = 3 al giorno. Tutto viene PROGRAMMATO sulle
   # piattaforme (Instagram via Meta Business Suite): i post escono anche a PC spento.
   slots: ["12:30", "18:30", "21:30"]
+  buffer_max_per_day:        # limiti del piano Buffer gratuito; con un piano a pagamento togli questa voce
+    youtube: 1
   not_before: "2026-11-24"   # i nuovi post partono da questa data (lascia vuoto per il primo slot libero)
   platforms:
     youtube:   { enabled: true }
