@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clipper</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8eaf0; --mut:#8b93a5; --acc:#ff2d75; --ok:#2ecc71; --bad:#e74c3c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.45 system-ui, sans-serif; }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; } h1 span { color:var(--acc); }
+  nav a { color:var(--mut); text-decoration:none; margin-right:16px; padding-bottom:4px; }
+  nav a.on { color:var(--txt); border-bottom:2px solid var(--acc); }
+  .stats { color:var(--mut); font-size:13px; margin-left:auto; }
+  main { padding:24px; display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  video { width:100%; aspect-ratio:9/16; max-height:560px; background:#000; }
+  .body { padding:14px; display:flex; flex-direction:column; gap:8px; }
+  .score { font-weight:700; color:var(--acc); }
+  .meta { color:var(--mut); font-size:13px; } .meta a { color:var(--mut); }
+  label { font-size:12px; color:var(--mut); }
+  input[type=text], textarea { width:100%; background:#0c0e12; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:8px; font:inherit; }
+  textarea { min-height:90px; resize:vertical; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button { border:0; border-radius:8px; padding:10px 16px; font-weight:600; cursor:pointer; }
+  .ok { background:var(--ok); color:#06130b; } .bad { background:transparent; color:var(--bad); border:1px solid var(--bad); }
+  .pill { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); }
+  .empty { color:var(--mut); padding:40px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Clipper <span>Stream Chaos</span></h1>
+  <nav>
+    <a href="/?tab=pending_review" class="{{ 'on' if tab=='pending_review' }}">Da approvare ({{ counts.get('pending_review',0) }})</a>
+    <a href="/?tab=approved" class="{{ 'on' if tab=='approved' }}">In coda ({{ counts.get('approved',0) }})</a>
+    <a href="/?tab=published" class="{{ 'on' if tab=='published' }}">Pubblicate ({{ counts.get('published',0) }})</a>
+    <a href="/?tab=rejected" class="{{ 'on' if tab=='rejected' }}">Scartate ({{ counts.get('rejected',0) }})</a>
+  </nav>
+  <div class="stats">Video analizzati: {{ vstats.get('done',0) }} · in attesa: {{ vstats.get('new',0) }} · errori: {{ vstats.get('error',0) }}</div>
+</header>
+<main>
+{% for c in clips %}
+  <div class="card">
+    <video src="/media/{{ c.id }}" controls preload="metadata"></video>
+    <div class="body">
+      <div class="row"><span class="score">{{ '%.0f' % c.score }}/10</span><span class="pill">{{ c.lang or '?' }}</span><span class="pill">{{ '%.0f' % (c.end - c.start) }}s</span></div>
+      <div class="meta">{{ c.reason }}</div>
+      <div class="meta">Fonte: <a href="{{ c.vurl }}" target="_blank">{{ c.channel }} · {{ c.vtitle }}</a></div>
+      {% if tab == 'pending_review' %}
+      <form method="post" action="/clip/{{ c.id }}/approve">
+        <label>Titolo</label><input type="text" name="title" value="{{ c.title or '' }}">
+        <label>Didascalia</label><textarea name="caption">{{ c.caption or '' }}</textarea>
+        <label>Hashtag</label><input type="text" name="hashtags" value="{{ c.hashtags or '' }}">
+        <div class="row" style="margin:8px 0">
+          {% for p in platforms %}<label><input type="checkbox" name="platforms" value="{{ p }}" checked> {{ p }}</label>{% endfor %}
+        </div>
+        <div class="row">
+          <button class="ok" type="submit">Approva e metti in coda</button>
+          <button class="bad" type="submit" formaction="/clip/{{ c.id }}/reject">Scarta</button>
+        </div>
+      </form>
+      {% else %}
+        <div><b>{{ c.title }}</b></div>
+        {% for p in c.posts %}
+          <div class="row meta">{{ p.platform }}: <span class="pill">{{ p.status }}</span>
+            {% if p.url %}<a href="{{ p.url }}" target="_blank">apri</a>{% endif %}
+            {% if p.error %}<span title="{{ p.error }}">⚠ {{ p.error[:60] }}</span>{% endif %}
+            {% if p.status in ('failed','needs_attention') %}
+              <form method="post" action="/post/{{ p.id }}/retry"><button class="bad" style="padding:4px 10px">Riprova</button></form>
+            {% endif %}
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+{% else %}
+  <div class="empty">Nessuna clip qui. Esegui <code>clipper.bat run</code> per cercarne di nuove.</div>
+{% endfor %}
+</main>
+</body>
+</html>

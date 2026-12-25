@@ -1,0 +1,7 @@
+.venv/
+.env
+data/
+browser_profile/
+tools/twitchdl/
+__pycache__/
+*.pyc

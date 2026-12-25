@@ -1,0 +1,242 @@
+# ============================================================
+#  CLIPPER STREAM CHAOS - configurazione (momenti virali di ogni tema)
+# ============================================================
+
+# --- 1. DISCOVERY: dove cercare i video ---------------------
+search:
+  # ricerche YouTube (ordinate per data). Lascia vuoto [] per usare solo gli streamer.
+  youtube_queries:
+    - "live reaction ita"
+    - "streamer live fail"
+    - "GTA 6 live"
+  results_per_query: 8
+  # il titolo deve contenere almeno una di queste parole (minuscolo)
+  allowed_languages: [it, en]  # salta video in altre lingue (sottotitoli inutili per il pubblico)
+  title_must_contain: []       # vuoto = tutti i temi
+  # scarta compilation, trailer, news: vogliamo live/gameplay originali
+  title_exclude: ["memes", "compilation", "clips you", "trailer", "this week", "dubbed", "best moments", "top 10", "things you must"]
+  min_duration_min: 15      # scarta video troppo corti
+  max_duration_min: 720      # scarta VOD oltre 12 ore
+  max_new_videos_per_run: 1  # quanti video analizzare per ogni esecuzione (PC leggero)
+
+# Streamer da seguire (consigliato: quelli che PERMETTONO di clippare / programmi clipper).
+# url: pagina VOD Twitch (…/videos?filter=archives) o pagina live YouTube (…/streams)
+streamers:
+  # - name: "NomeStreamer"
+  #   url: "https://www.twitch.tv/nomestreamer/videos?filter=archives"
+  #   lang: it
+  # - name: "AltroStreamer"
+  #   url: "https://www.youtube.com/@altrostreamer/streams"
+  #   lang: en
+latest_vods_per_streamer: 2
+only_streamers: false        # true = ignora le ricerche YouTube, usa solo la lista sopra
+
+# --- 1b. CLIP DEGLI SPETTATORI (Twitch) ----------------------
+# Il segnale migliore: momenti che il pubblico ha già clippato, ordinati per visualizzazioni.
+# Il giudizio tiene solo quelle dove succede qualcosa di concreto, su qualsiasi gioco o tema.
+# Agli streamer qui sotto si aggiungono da soli quelli che il playbook dei trend segnala come "esplosi".
+twitch_clips:
+  enabled: true
+  range: "24hr"              # 24hr | 7d
+  min_views: 500
+  min_views_it: 120          # i canali italiani fanno numeri più piccoli
+  min_duration_sec: 12
+  top_per_channel: 4        # le più viste di ogni canale
+  max_per_run: 20            # quante clip giudicare per esecuzione (bulk)
+  channels:                  # login Twitch (aggiungi/togli liberamente)
+    - { login: kaicenat, lang: en }
+    - { login: jynxzi, lang: en }
+    - { login: xqc, lang: en }
+    - { login: summit1g, lang: en }
+    - { login: zackrawrr, lang: en }
+    - { login: caseoh_, lang: en }
+    - { login: tarik, lang: en }
+    - { login: sodapoppin, lang: en }
+    - { login: hasanabi, lang: en }
+    - { login: shroud, lang: en }
+    - { login: lirik, lang: en }
+    - { login: moonmoon, lang: en }
+    - { login: ludwig, lang: en }
+    - { login: stableronaldo, lang: en }
+    - { login: emiru, lang: en }
+    - { login: buddha, lang: en }
+    - { login: squeex, lang: en }
+    - { login: quin69, lang: en }
+    - { login: northernlion, lang: en }
+    - { login: fanum, lang: en }
+    - { login: timthetatman, lang: en }
+    - { login: cinna, lang: en }
+    - { login: marlon, lang: en }
+    - { login: lacy, lang: en }
+    - { login: ishowspeed, lang: en }
+    - { login: jerma985, lang: en }
+    - { login: tfue, lang: en }
+    - { login: plaqueboymax, lang: en }
+    - { login: caedrel, lang: en }
+    - { login: jasontheween, lang: en }
+    - { login: yourragegaming, lang: en }
+    - { login: cdawg, lang: en }
+    - { login: ohnepixel, lang: en }
+    - { login: loltyler1, lang: en }
+    - { login: extraemily, lang: en }
+    - { login: valkyrae, lang: en }
+    - { login: agent00, lang: en }
+    - { login: lollolacustre, lang: it }
+    - { login: manuuxo, lang: it }
+    - { login: kurolily, lang: it }
+    - { login: paoloidolo, lang: it }
+    - { login: grenbaud, lang: it }
+    - { login: ilmasseo, lang: it }
+    - { login: dariomocciatwitch, lang: it }
+    - { login: xiuderi, lang: it }
+    - { login: pow3rtv, lang: it }
+    - { login: sbriser, lang: it }
+    - { login: homyatol, lang: it }
+    - { login: tumblurr, lang: it }
+
+# --- 1d. VIDEO A TEMA (YouTube, non live) ---------------------
+# Segreti, dettagli, trucchi, momenti divertenti: Haiku sceglie i momenti dalla trascrizione.
+topic_videos:
+  enabled: true
+  min_views: 100000
+  min_duration_min: 3
+  max_duration_min: 40
+  max_per_run: 2             # video a tema analizzati per giro
+  moments_per_video: 3
+  title_exclude: ["trailer", "reaction to trailer", "leak", "release date", "price", "live", "podcast"]
+  # poche ricerche fisse: le altre le aggiunge ogni giorno il playbook dei trend
+  queries:
+    - "streamer funny moments"
+    - "challenge gone wrong"
+    - "gaming fails this week"
+
+# --- 1c. SHORTS GIÀ VIRALI (di altri canali) ------------------
+# Ritrova il momento originale (VOD YouTube via sottotitoli, Twitch via clip) e lo rimonta.
+viral:
+  enabled: true
+  min_views: 20000
+  max_age_days: 3
+  max_per_run: 3
+  min_match: 0.35            # somiglianza minima del testo per dire "è lo stesso momento"
+  vods_to_check: 4           # ultime live YouTube dello streamer da controllare
+  twitch_clips_to_check: 40  # clip Twitch più viste della settimana da confrontare
+  queries:
+    - "streamer clips #shorts"
+    - "twitch clips #shorts"
+    - "streamer reaction #shorts"
+    - "kai cenat #shorts"
+    - "ishowspeed #shorts"
+    - "caseoh #shorts"
+    - "jynxzi #shorts"
+    - "streamer italiano #shorts"
+
+# --- 2. SEGNALI ------------------------------------------------
+signals:
+  chat_timeout_sec: 900      # tempo massimo per scaricare la chat di un VOD
+  audio_sample_rate: 4000    # basso = leggero, basta per il volume
+  hype_keywords:             # parole/emote che indicano un momento forte (minuscolo)
+    - kekw
+    - lul
+    - omegalul
+    - lmao
+    - lol
+    - pog
+    - poggers
+    - "no way"
+    - wtf
+    - "clip"
+    - "😂"
+    - "🤣"
+    - "💀"
+    - ahah
+    - ahahah
+    - "madonna"
+    - "assurdo"
+    - "noo"
+  weights: { chat: 1.0, keywords: 0.8, audio: 1.0 }
+
+# --- 3. CANDIDATI ----------------------------------------------
+candidates:
+  top_n: 5                   # minimo di candidati per video mandati a trascrizione + Haiku
+  per_hour: 3                # nelle live lunghe: candidati extra per ogni ora
+  max_n: 12                  # tetto massimo per video
+  min_gap_sec: 90            # distanza minima tra due candidati
+  pre_context_sec: 45        # secondi prima del picco (la chat reagisce in ritardo)
+  post_context_sec: 25
+
+# --- 4/5. TRASCRIZIONE + GIUDIZIO -----------------------------
+transcribe:
+  groq_model: "whisper-large-v3-turbo"
+  groq_fallback_model: "whisper-large-v3"   # quota separata, usata quando la prima finisce
+judge:
+  claude_cmd: "auto"         # "auto" = cerca 'claude' nel PATH o quello dell'app desktop
+  model: "haiku"
+  min_score: 6               # bulk: 6+ con un momento concreto (senza evento si ferma a 4)
+  timeout_sec: 180
+
+# --- 6. RENDER ------------------------------------------------
+render:
+  width: 1080
+  height: 1920
+  fps: 30
+  preset: "veryfast"
+  crf: 23
+  threads: 2                 # pochi thread = PC usabile durante il render
+  low_priority: false        # true = priorità bassa: su PC carichi può bloccare il montaggio
+  max_source_height: 1080
+  font: "Arial Black"
+  font_linux: "Montserrat Black"   # usato sul cloud
+  punch_in: true             # zoom secco sui picchi di volume
+  cut_silences: true         # toglie le pause morte dove conta il parlato
+
+# --- 7. COMPILATION GIORNALIERE --------------------------------
+# I momenti da 4-5 (gameplay + evento visibile) messi in fila dal #5 al #1 in un solo video.
+compilations:
+  enabled: true
+  min_score: 4
+  lookback_days: 2           # momenti delle ultime 48 ore
+  segments: 5                # momenti per compilation
+  min_segments: 4            # sotto questo numero non la crea
+  seg_max_sec: 11            # durata massima di ogni momento
+  max_per_day: 3
+  auto_approve: true         # va direttamente in coda di programmazione
+
+# --- 8. PUBBLICAZIONE ------------------------------------------
+publish:
+  # auto = API ufficiale Buffer se c'è BUFFER_API_KEY, altrimenti browser sul PC. Valori: auto | buffer | browser
+  method: "auto"
+  youtube_category: "24"     # 24 = Intrattenimento, 20 = Videogiochi
+  browser_channel: "chrome"  # usa Google Chrome installato (oppure "msedge")
+  # orari di uscita: 1 post per social per slot = 3 al giorno. Tutto viene PROGRAMMATO sulle
+  # piattaforme (Instagram via Meta Business Suite): i post escono anche a PC spento.
+  slots: ["12:30", "18:30", "21:30"]
+  not_before: "2026-11-24"   # i nuovi post partono da questa data (lascia vuoto per il primo slot libero)
+  platforms:
+    youtube:   { enabled: true }
+    tiktok:    { enabled: true }
+    instagram: { enabled: true }
+  # AUTONOMO: ogni clip che supera il giudizio (judge.min_score) va in coda da sola, niente revisione
+  auto_approve_min_score: 6
+  max_queue_age_days: 4      # clip rimaste in coda oltre questi giorni non escono più (trend passato)
+  brand_handle: "@streamchaos"   # mostrato sul video accanto al credito dello streamer
+  default_hashtags: ["#streamchaos", "#streamer", "#clips"]
+
+# --- PULIZIA ---------------------------------------------------
+cleanup:
+  delete_rendered_after_days: 7
+
+# --- ANALISI DI MERCATO (una volta al giorno) -------------------
+# Contenuti più visti della settimana, clip Twitch del momento e ricerche Google + visualizzazioni dei nostri: Haiku ne ricava un playbook
+# (data/trends.json) usato nel giudizio, nella scelta dei momenti, nei titoli e nelle ricerche.
+trends:
+  enabled: true
+  refresh_hours: 20
+  market_top: 50
+  own_channel_url: "https://www.youtube.com/channel/UCfRDFnHYOLeh82l8P-ZjZrA/shorts"
+  hashtags: ["streamer", "twitchclips", "kaicenat", "ishowspeed", "gaming"]
+  queries: ["streamer funny moments", "twitch clips", "viral gaming moments", "streamer italiani"]
+
+# --- CLOUD -------------------------------------------------------
+cloud:
+  clips_per_run: 12          # clip preparate e giudicate a ogni giro
+timezone: "Europe/Rome"      # gli slot di pubblicazione sono in questo fuso
