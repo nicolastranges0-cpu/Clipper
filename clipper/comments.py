@@ -57,7 +57,7 @@ def prepare():
     since = datetime.now(timezone.utc) - timedelta(hours=o["max_age_hours"])
     data = buffer._gql(INBOX, {"i": {
         "organizationId": buffer._org(), "engagementType": "comment",
-        "filters": {"status": "unreplied", "publishedAt": {"start": since.strftime("%Y-%m-%dT%H:%M:%S.000Z")}}}})
+        "filters": {"status": "unreplied", "publishedAt": {"from": since.strftime("%Y-%m-%dT%H:%M:%S.000Z")}}}})
     out, users = [], set()
     for e in data["engagementInboxByChannelIds"]["edges"]:
         c = e["node"]
