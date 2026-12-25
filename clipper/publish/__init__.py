@@ -38,7 +38,8 @@ def _day_cap(platform: str) -> int | None:
 def _horizon(platform: str) -> int:
     if _day_cap(platform):
         return 1  # pochi posti: solo oggi e domani, così su quel canale escono clip fresche
-    return 3 if _via_buffer() else NATIVE_SCHEDULE.get(platform, 1)  # piano free Buffer: 10 post in coda per canale
+    # piano free Buffer: 10 post in coda per canale -> oggi + 2 giorni a 3 slot = 9 al massimo
+    return 2 if _via_buffer() else NATIVE_SCHEDULE.get(platform, 1)
 
 
 def _slots() -> list[str]:
