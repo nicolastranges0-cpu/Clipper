@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-27T19:15:00",
- "summary": "Ricerca del 27/12 povera di notizie datate: tra Natale e oggi si parla della live di HasanAbi interrotta da meme inattesi (voce di hack non confermata) e della sua critica a ICE per una clip di TheBurntPeanut; GTA VI resta un tema forte. Per l'Italia nulla di nuovo.",
+ "updated": "2026-12-28T19:11:01",
+ "summary": "Ricerca del 28/12 povera di notizie datate: si parla della live di HasanAbi hackerata il 24/12 e di ExtraEmily presa in giro dal padre in diretta IRL. In Italia solo classifiche: Tumblurr, ilRossoPiuBelloDiTwitch, TheRealMarzaa e DarioMoccia tra i più seguiti.",
  "winning_topics": [
-  "momenti concreti su GTA VI",
-  "reazioni forti in Just Chatting",
   "imprevisti in diretta",
+  "reazioni forti in Just Chatting",
+  "momenti IRL con famiglia o ospiti",
+  "momenti concreti su GTA VI",
   "giocate e fail su Counter-Strike",
-  "scherzi e momenti in live di Natale",
-  "eventi e giocate su Fortnite"
+  "scherzi e momenti in live di Natale"
  ],
  "hot_creators": [
-  "zackrawrr",
-  "illojuan",
-  "kaicenat",
   "tumblurr",
   "ilrossopiubelloditwitch",
-  "dariomocciatwitch"
+  "therealmarzaa",
+  "dariomocciatwitch",
+  "extraemily",
+  "zackrawrr"
  ],
  "hook_formulas": [
   "NON SE LO ASPETTAVA",
@@ -33,16 +33,20 @@
  ],
  "format_advice": "Clip singole brevi con un evento chiaro nei primi secondi.",
  "twitch_logins": [
+  "tumblurr",
+  "ilrossopiubelloditwitch",
+  "therealmarzaa",
+  "dariomocciatwitch",
+  "manuuxo",
+  "extraemily",
+  "hasanabi",
   "zackrawrr",
   "illojuan",
   "kaicenat",
   "caedrel",
-  "tumblurr",
-  "ilrossopiubelloditwitch",
-  "dariomocciatwitch",
+  "quin69",
   "controcalcio__",
-  "manuuxo",
-  "therealmarzaa",
-  "giankoextreme"
+  "giankoextreme",
+  "lollolacustre"
  ]
 }
