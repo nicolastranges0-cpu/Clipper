@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T15:12:00",
- "summary": "Ricerca del 31/12: nessun caso virale unico datato oggi. Visti: risse e polemiche IRL su Kick (ultimi giorni); in Italia solo classifiche di dicembre (tumblurr, POW3R, ZanoXVII, Marzaa, ManuuXO, DarioMoccia). Capodanno: possibili live speciali, nessuna fonte specifica.",
+ "updated": "2027-01-01T15:12:00",
+ "summary": "Ricerca del 01/01: nessun caso virale italiano per Capodanno; dirette di fine anno di vari creator. All'estero si parla della reazione di HasanAbi alla live di Capodanno di Ethan Klein (polemica personale).",
  "winning_topics": [
   "imprevisti in diretta",
-  "reazioni forti in Just Chatting",
   "momenti di Capodanno e festa in live",
+  "reazioni forti in Just Chatting",
   "momenti concreti su GTA VI",
   "giocate e fail su Counter-Strike",
   "scherzi con amici o famiglia"
@@ -30,7 +30,8 @@
   "chiacchiere senza evento",
   "clip che richiedono contesto lungo",
   "trend vecchi",
-  "risse, insulti razzisti e incidenti IRL reali"
+  "risse, insulti razzisti e incidenti IRL reali",
+  "polemiche personali tra creator (es. HasanAbi/Klein)"
  ],
  "format_advice": "Clip singole brevi con un evento chiaro nei primi secondi.",
  "twitch_logins": [
